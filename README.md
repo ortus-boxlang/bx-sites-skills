@@ -17,6 +17,13 @@ npx -y skills add ortus-boxlang/bx-sites-skills -y
 Install a single skill instead of the whole set with
 `npx skills add ortus-boxlang/bx-sites-skills/skills/<skill-name>`.
 
+With the ColdBox AI CLI, install the whole pack, or a single skill:
+
+```bash
+coldbox ai skills install ortus-boxlang/bx-sites-skills
+coldbox ai skills install ortus-boxlang/bx-sites-skills/bx-sites-deployment
+```
+
 ## Available Skills
 
 Each skill is a single, self-contained `SKILL.md` (no bundled resource
