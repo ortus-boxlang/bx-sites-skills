@@ -158,6 +158,17 @@ does **not** auto-exclude `README.md`/`LICENSE.md`/`CHANGELOG.md` - a project
 can have a real content page at that name; a `source: .` project not wanting
 its root README/LICENSE/CHANGELOG published opts out via `exclude` instead.
 
+## `server`
+
+Versions after 1.0.0. The address `serve` listens on; `--host`/`--port`
+override it, and a change needs a `serve` restart.
+
+```yaml
+server:
+  host: 127.0.0.1
+  port: 8080   # 0-65535
+```
+
 ## `robots.txt`
 
 `robots: true` (default) writes `Allow: /` for every crawler plus a
@@ -448,6 +459,12 @@ line). A value that doesn't match any discovered version folder throws
 `BxSites.UnknownDefaultVersion` - it never falls back silently. Creating a
 version is still convention-only (`docs/versions/<name>/`, or
 `bxSites version:new`) - see `bx-sites-blog-versioning-i18n`.
+
+## `blog` keys added after 1.0.0
+
+- `futurePosts` (default `false`) - publish posts dated after today.
+- `newPostPath` (default `{year}/{date}-{slug}`) - where `post:new` writes,
+  relative to `blog/posts/`; must hold `{slug}`.
 
 ## Validation rules that bite
 

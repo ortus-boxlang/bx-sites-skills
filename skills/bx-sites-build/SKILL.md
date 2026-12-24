@@ -45,7 +45,8 @@ bxSites serve [--port=8080] [--host=127.0.0.1]
 
 Builds and serves `site/` locally with live reload. Runs in the foreground
 until interrupted (Ctrl+C). `--port 9191 --host 127.0.0.1` (space-separated)
-works too; a non-numeric port falls back to `8080`. A native BoxLang file
+works too; a non-numeric port falls back to `8080`. Versions after 1.0.0 read
+`server.host`/`server.port` from the site config when the flags are absent. A native BoxLang file
 watcher (not a poll loop) watches the content root, the site config file
 and the content root's `.theme/`, reacts to a saved change immediately, and
 only reconverts the page(s) that actually changed rather than the whole
