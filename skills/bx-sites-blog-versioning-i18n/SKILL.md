@@ -28,8 +28,8 @@ bxSites post:new --title="My New Post" [--slug=] [--date=] [--authors=] [--categ
 ```
 
 `--draft` defaults `true`; pass `--!draft` (or `--draft=false`) to publish
-immediately. The `boxlang` launcher may split a quoted value on spaces; if a
-title comes out cut to its first word, edit `title:` in the new file.
+immediately. Some older `boxlang` launchers split a quoted value on spaces; if a
+title comes out cut to its first word, upgrade to BoxLang 1.20.1 or later.
 
 In versions after 1.0.0, `post:new` creates
 `blog/posts/<year>/<date>-<slug>.md` (pattern: `blog.newPostPath`, `{slug}`
