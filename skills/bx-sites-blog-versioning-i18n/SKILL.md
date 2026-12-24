@@ -28,7 +28,13 @@ bxSites post:new --title="My New Post" [--slug=] [--date=] [--authors=] [--categ
 ```
 
 `--draft` defaults `true`; pass `--!draft` (or `--draft=false`) to publish
-immediately.
+immediately. The `boxlang` launcher may split a quoted value on spaces; if a
+title comes out cut to its first word, edit `title:` in the new file.
+
+In versions after 1.0.0, `post:new` creates
+`blog/posts/<year>/<date>-<slug>.md` (pattern: `blog.newPostPath`, `{slug}`
+required), writes `slug:` into the post and refuses a slug already in use.
+1.0.0 creates `blog/posts/<slug>.md`.
 
 ### Writing a post
 
@@ -80,6 +86,16 @@ pages, still renders in full on the post's own page.
 
 `docs/assets/blog/` is just a conventional subfolder for post
 covers/author photos - not enforced, any `docs/assets/**` path works.
+
+### Dates, canonical links and image paths
+
+- **Future dates.** In versions after 1.0.0 a post dated after today stays out
+  of `build` until that date (`serve` shows it; `blog.futurePosts: true` turns
+  this off). A daily CI build publishes it. 1.0.0 publishes it at once.
+- **`canonical:`** (after 1.0.0) - an absolute URL, for content first
+  published elsewhere. 1.0.0 ignores it.
+- **Image paths.** Write `assets/...`. In 1.0.0 a leading `/` renders as
+  `//assets/...` and breaks `og:image`.
 
 ### Authors
 
