@@ -128,7 +128,7 @@ A theme is a folder with:
 - **`theme.json`** (optional) - manifest: `{ "slug", "name", "slots": [...] }` -
   see "Theme manifest" below.
 - **`<name>.bxm`** (optional) - any extra template a page can opt into by
-  frontmatter `layout: <name>` - `home.bxm` is the built-in example (see
+  frontmatter `layout: <name>` - `home.bxm` is the usual example (see
   "Multiple layouts per page" below). Not enforced; a name no theme file
   matches simply falls back.
 
@@ -495,6 +495,35 @@ dependency would break if renamed without rewriting what references it) -
 build prints a non-fatal warning when a theme `.bxm` hardcodes
 `assets/theme/...` (or a shared script path) instead of using the helpers.
 
+**Your own CSS and JS** (files under the project's `docs/assets/` or
+`src/assets/`) are only fingerprinted through `extraCss`/`extraJs`. Never
+link one by its path, such as `assets/site.css`: the name never changes, so
+browsers and CDNs keep serving the old copy after a deploy, and the build
+does not warn about it. List the file in `bxsites.yaml`:
+
+```yaml
+extraCss: [ assets/site.css ]
+extraJs: [ assets/site.js ]
+```
+
+A custom layout (a theme or a `.overrides` shell) must output those lists
+itself, since the build replaces them with the fingerprinted bundle's URL:
+
+```bx
+<bx:script>
+	function assetHref( required string url ) {
+		return arguments.url.reFindNoCase( "^([a-z][a-z0-9+.\-]*:)?//" ) ? arguments.url : variables.basePath & arguments.url.reReplace( "^/", "" )
+	}
+</bx:script>
+<bx:output>
+<bx:loop array="#variables.siteConfig.extraCss ?: []#" item="css"><link rel="stylesheet" href="#assetHref( css )#"></bx:loop>
+<bx:loop array="#variables.siteConfig.extraJs ?: []#" item="js"><script src="#assetHref( js )#" defer></script></bx:loop>
+</bx:output>
+```
+
+One external or missing entry in a list turns bundling off for that whole
+list, so link CDN files directly in the layout instead.
+
 **Shared scripts a layout must load itself** (a from-scratch layout gets none
 automatically; use `moduleAssetUrl( 'x.js' )`). Always shipped, always load:
 `code-lines.js`, `copy-code.js`, `admonition-collapse.js`, `nav-toggle.js`,
@@ -571,12 +600,10 @@ the same way any other image resolves.
 
 A homepage that needs more than a banner - hero plus feature grids, a
 comparison table, an ecosystem strip, a richer footer - is a full alternate
-outer shell instead: name one in frontmatter (`layout: home`), per "Multiple
-layouts per page" above. `bootstrap`'s `home.bxm` is a usable reference for
-that shape, but not a drop-in starting point: it is bx-sites' own marketing
-page (hardcoded copy, a comparison table, links into `course/` lessons), uses
-its own `bxh-*` classes with `moduleAssetUrl( 'home.css' )` rather than
-`bxsites-hero*` (those classes live in each theme's `assets/style.css` and
-serve the plain-HTML banner above), and depends on
-`includes/site-helpers.bxm` (`homeIcon()`). Copy it and strip it down; it
-exists only in `bootstrap`.
+outer shell instead: write your own and name it in frontmatter
+(`layout: home`), per "Multiple layouts per page" above. No built-in theme
+ships a `home.bxm`. The bx-sites repository's own
+`docs/.overrides/bootstrap/home.bxm` (with its `assets/home.css`) is a usable
+reference, but not a drop-in starting point: it is bx-sites' marketing page,
+with hardcoded copy. Link a homepage stylesheet that sits in the theme's or
+override's `assets/` with `themeAssetUrl( 'home.css' )`.

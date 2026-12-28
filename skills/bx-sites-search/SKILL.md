@@ -151,9 +151,9 @@ provider differs:
    Mind *which shells carry search blocks*: an ejected bootstrap theme has
    `layout.bxm` and `blog.bxm`, each with its own `searchProviderName` blocks
    in the `<head>` (CSS, local-search scripts) and again near the end of
-   `<body>` (the Algolia/Pagefind widget init), plus `home.bxm` with the
-   `<head>` block only (no widget-init block). A provider wired only in
-   `layout.bxm` is missing on blog pages and the homepage; add it to each shell
+   `<body>` (the Algolia/Pagefind widget init), plus any custom shell you added,
+   such as `home.bxm`. A provider wired only in
+   `layout.bxm` is missing on blog pages and custom layouts; add it to each shell
    that renders search. The other 9 themes have just `layout.bxm`.
 5. **Index the built site, if not crawler-hosted** - Algolia's own crawler
    populates out of band; a self-hosted engine like Meilisearch/Pagefind
