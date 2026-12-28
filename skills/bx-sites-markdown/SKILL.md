@@ -221,9 +221,10 @@ layout: press-release
 Resolves **both** the outer shell and the body - `layout: press-release`
 renders through `.theme/press-release.bxm` (or the active built-in theme's
 own, if it ships one) as the whole page, not just inside the normal
-`layout.bxm` shell. `layout: home` is the built-in example: `bootstrap`'s
-`home.bxm` is a marketing homepage with no sidebar/TOC rail that never
-includes the page's own Markdown body. A `layout:` naming a file the active
+`layout.bxm` shell. `layout: home` is the usual example: a
+`home.bxm` you write (no built-in theme ships one), such as a marketing
+homepage with no sidebar/TOC rail that never includes the page's own
+Markdown body. A `layout:` naming a file the active
 theme doesn't have falls back to `layout.bxm`/`page.bxm` rather than failing
 the build. Unset (the default) keeps a page on its default templates - a
 blog post still gets `blog-page.bxm` (and blog listing pages `blog.bxm`)
